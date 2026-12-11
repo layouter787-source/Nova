@@ -1,31 +1,32 @@
 # Roadmap to Self-Hosting Nova
 
-## Phase 0 — Done
-- Python bootstrap interpreter
+## Phase 0 — Bootstrap
+- [x] Python bootstrap interpreter (`interpreter/nova.py`, v0.5.1)
 
-## Phase 1 — Language improvements (mostly done in v0.4)
+## Phase 1 — Language features used by the bootstrap
 - [x] `read_file(path)`
 - [x] `len`
-- [x] Indexing `list[index]`
+- [x] List indexing (`list[index]`)
 - [x] `append`, `split`, `join`
 - [x] `str`, `int`, `float`, `type`
-- [ ] Better parentheses support
+- [x] Parentheses and expression precedence
 - [ ] String interpolation (nice to have)
 
-## Phase 2 — Write a real interpreter in Nova (current focus)
-- [ ] Lexer (source → tokens)
-- [ ] Parser / direct executor
-- [ ] Ability to run simple Nova programs from Nova
+## Phase 2 — Interpreter written in Nova
+- [x] Lexer (`selfhost/lexer.nv`): source to tokens
+- [x] Parser (`selfhost/parser.nv`): tokens to AST
+- [x] AST interpreter (`selfhost/interpreter.nv`): `interpret(src)`
+- [x] Temporary bundle runner (`python selfhost/run.py <program.nv>`)
+- [ ] Verify the bundled interpreter against the language examples (current milestone)
 - [ ] Grow feature coverage
 
 ## Phase 3 — Self-host
-- The Nova interpreter can run itself
-- Drop dependency on the Python version for daily development
+- [ ] Nova can run its own interpreter without the Python bootstrap
 
 ## Phase 4 — Beyond
-- Native / bytecode backend
-- Standard library
-- Package system
+- [ ] Native or bytecode backend
+- [ ] Standard library
+- [ ] Package system
 
 ---
 
