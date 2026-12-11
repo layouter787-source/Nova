@@ -2,27 +2,28 @@
 
 Goal: write the Nova interpreter **in Nova itself**.
 
-## Roadmap
-
-1. **Bootstrap (Python)** — current `interpreter/nova.py` (v0.3)
-2. **Nova interpreter written in Nova** (this folder)
-3. Run the Nova-written interpreter using the Python bootstrap
-4. Improve until the Nova interpreter can run itself → **self-host**
-
 ## Current status
 
-Very early. We are starting with a minimal evaluator written in Nova.
+The self-hosted implementation has a lexer (`lexer.nv`), a parser (`parser.nv`), and an AST interpreter (`interpreter.nv`). The runner bundles those files temporarily and asks the Python bootstrap to execute them. The Nova-written interpreter then reads and runs the requested program.
 
-## How it will work later
+This is a bootstrap milestone, not full self-hosting: Python still runs the interpreter written in Nova.
+
+## Run
+
+From the repository root:
 
 ```bash
-# Run the Nova interpreter (written in Nova) using the Python bootstrap
-python ../interpreter/nova.py nova_interpreter.nv your_program.nv
+python selfhost/run.py examples/hello.nv
 ```
+
+The generated bundle lives in a temporary directory and is removed when the command exits.
+
+## Next
+
+The next milestone is to verify the bundled interpreter against the language examples, then continue until Nova can run its own interpreter without Python.
 
 Eventually:
 
 ```bash
-# Once self-hosted
 ./nova your_program.nv
 ```
