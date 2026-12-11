@@ -59,3 +59,9 @@
 ## Execution note
 
 The runtime command was not run in this session. The roadmap keeps compatibility verification as the next milestone.
+
+## Final review
+
+- Fresh read-only review: ready for the stated scope; no Critical or Important findings.
+- Minor deferred: paths containing control characters encoded as `\\b`, `\\f`, or `\\uXXXX` are not fully decoded by the current Nova lexer. Ordinary spaces and quotes are handled.
+- Runtime command was not executed; compatibility verification remains pending.
