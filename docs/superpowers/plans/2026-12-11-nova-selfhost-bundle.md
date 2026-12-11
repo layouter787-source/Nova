@@ -28,7 +28,7 @@
 
 ---
 
-### Task 1: Add the self-host bundle runner
+### Task 1: Add the self-host bundle runner — implemented, not executed
 
 **Files:**
 - Create: `selfhost/run.py`
@@ -38,12 +38,12 @@
 - Consumes: `selfhost/lexer.nv`, `selfhost/parser.nv`, `selfhost/interpreter.nv`, and `interpreter/nova.py`.
 - Produces: the selected program's output and the Python bootstrap's exit code.
 
-- [ ] Implement argument validation for exactly one target path; print `Usage: python selfhost/run.py <program.nv>` and return nonzero otherwise.
-- [ ] Resolve the target path against the caller's working directory and serialize it with `json.dumps` for a Nova string literal.
-- [ ] Concatenate lexer, parser, interpreter, then a driver that sets `src = read_file(<absolute target path>)` and calls `interpret(src)`.
-- [ ] Write the bundle inside `tempfile.TemporaryDirectory()` and invoke the bootstrap with `subprocess.run`, setting `cwd` to the repository root and forwarding the bootstrap return code.
+- [x] Implement argument validation for exactly one target path; print `Usage: python selfhost/run.py <program.nv>` and return nonzero otherwise.
+- [x] Resolve the target path against the caller's working directory and serialize it with `json.dumps` for a Nova string literal.
+- [x] Concatenate lexer, parser, interpreter, then a driver that sets `src = read_file(<absolute target path>)` and calls `interpret(src)`.
+- [x] Write the bundle inside `tempfile.TemporaryDirectory()` and invoke the bootstrap with `subprocess.run`, setting `cwd` to the repository root and forwarding the bootstrap return code.
 
-### Task 2: Document the command and accurate status
+### Task 2: Document the command and accurate status — implemented
 
 **Files:**
 - Modify: `selfhost/README.md`
@@ -52,6 +52,10 @@
 **Interfaces:**
 - Document the same CLI from Task 1.
 
-- [ ] Replace the obsolete command that passes two files to the Python interpreter with `python selfhost/run.py examples/hello.nv`.
-- [ ] Explain that the Python bootstrap executes the Nova-written interpreter and that this is not yet full self-hosting.
-- [ ] Mark the lexer and parser as implemented, and show that the integration runner is the current milestone.
+- [x] Replace the obsolete command that passes two files to the Python interpreter with `python selfhost/run.py examples/hello.nv`.
+- [x] Explain that the Python bootstrap executes the Nova-written interpreter and that this is not yet full self-hosting.
+- [x] Mark the lexer and parser as implemented, and show that the integration runner is the current milestone.
+
+## Execution note
+
+The runtime command was not run in this session. The roadmap keeps compatibility verification as the next milestone.
